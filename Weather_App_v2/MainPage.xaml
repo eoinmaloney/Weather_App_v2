@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Weather_App_v2.MainPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Locations" Clicked="Locations_Clicked"/>
+    </ContentPage.ToolbarItems>
+    
+    <ScrollView>
+
+        <Grid x:Name="PageGrid" Padding="16" RowSpacing="10" ColumnSpacing="16"
+          ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+            <Grid RowDefinitions="*,*">
+                <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Irish Weather App" FontSize="22" HorizontalTextAlignment="Center"/>
+                <SearchBar Grid.Row="1" Grid.ColumnSpan="2" x:Name="SearchBar" Placeholder="Search for a city"/>
+            </Grid>
+            
+
+            <VerticalStackLayout x:Name="TodayGroup" Grid.Row="1" Spacing="10">
+                <!-- favourites, main card, three small squares -->
+                                
+                <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *" ColumnSpacing="10"> <!-- Add a new col def for every item added to favourites -->
+                    <Label Grid.Column="0" Text="Galway" BackgroundColor="Red"/>
+                    <Label Grid.Column="1" Text="Cork" BackgroundColor="Red"/>
+                    <Label Grid.Column="2" Text="Dublin" BackgroundColor="Red"/>
+                    <Label Grid.Column="3" Text="Kerry" BackgroundColor="Red"/>
+                </Grid>
+
+                <Grid x:Name="MainCardGrid"> <!-- Displays the temp, weather icon, last updated, location-->
+                    <Grid ColumnDefinitions="*, *"
+                          RowDefinitions="*, *, *, *">
+                        <Label Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Text="Icon Display" BackgroundColor="Purple" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        
+                        <Label Grid.Row="0" Grid.Column="1" Text="Location" BackgroundColor="Green"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="Temperature" BackgroundColor="Brown"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="Light Details" BackgroundColor="Purple"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Last Updated" BackgroundColor="Blue"/>
+                    </Grid>
+                </Grid>
+
+                <Grid x:Name="DetailsGrid" ColumnDefinitions="*, *, *" ColumnSpacing="20" > <!-- Displays Wind speed, humidity & precipitation -->
+                    <Label Grid.Column="0" Text="Wind Speed" BackgroundColor="Blue"/>
+                    <Label Grid.Column="1" Text="Humidity" BackgroundColor="Green"/>
+                    <Label Grid.Column="2" Text="Precipitation" BackgroundColor="Brown"/>
+                </Grid>
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="UpcomingGroup" Grid.Row="1" Grid.Column="1" Spacing="10">
+                <!-- forecast, next activity, credit -->
+                <Grid x:Name="ForecastPreview" ColumnDefinitions="*, *, *, *, *" RowDefinitions="*, *, *" BackgroundColor="DeepPink">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Mon"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text="Tue"/>
+                    <Label Grid.Row="0" Grid.Column="2" Text="Wed"/>
+                    <Label Grid.Row="0" Grid.Column="3" Text="Thur"/>
+                    <Label Grid.Row="0" Grid.Column="4" Text="Fri"/>
+
+                    <Label Grid.Row="1" Grid.Column="0" Text="0"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text="0"/>
+                    <Label Grid.Row="1" Grid.Column="2" Text="0"/>
+                    <Label Grid.Row="1" Grid.Column="3" Text="0"/>
+                    <Label Grid.Row="1" Grid.Column="4" Text="0"/>
+                </Grid>
+
+                <Grid x:Name="ActivityPlannerPreview" RowDefinitions="*, *, *" ColumnDefinitions="*, *">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Next Activity"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text="View Planner"/>
+                    <Label Grid.Row="1" Grid.Column="0" Text="Planned Activity"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text="Status"/>
+
+                </Grid>
+            </VerticalStackLayout>
+            
+            
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

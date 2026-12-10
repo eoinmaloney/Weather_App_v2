@@ -1,0 +1,15 @@
+﻿namespace Weather_App_v2
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+
+            Routing.RegisterRoute("locations", typeof(LocationsPage));
+
+        }
+
+       
+    }
+}
