@@ -1,0 +1,33 @@
+﻿
+ --- DAILY OBJECTIVES LIST ---
+
+ Format:
+
+	-- DATE : [Insert Date Here]
+
+		- [ ] Objective 1: [Insert Objective Here]
+			- Priority: [Insert Priority Level Here]
+
+		- [ ] Objective 2: [Insert Objective Here]
+			- Priority: [Insert Priority Level Here]
+			...
+
+
+	-- DATE : 15/12/2026
+
+		- [ ] Create all tabs (Functionality over form)
+			- Priority: Medium
+
+		- [x] Create a city class and constructor 
+			- Priority: High
+
+
+	-- DATE : 16/12/2026
+		- [x] Create a list of hardcoded cities
+			- Priority: High
+		- [x] Create classes that match the JSON data from the API
+			- Priority: High
+		- [x] Create a method to call the API and return the data
+			- Priority: High
+
+
