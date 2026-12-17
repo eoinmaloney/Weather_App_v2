@@ -9,7 +9,7 @@
     
     <ScrollView>
 
-        <Grid x:Name="PageGrid" Padding="16" RowSpacing="10" ColumnSpacing="16"
+        <Grid x:Name="PageGrid" Padding="16" Margin="10" RowSpacing="10" ColumnSpacing="16 " BackgroundColor="#2d2d2d"
           ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
             <Grid RowDefinitions="*,*">
                 <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Irish Weather App" FontSize="22" HorizontalTextAlignment="Center"/>
@@ -18,50 +18,50 @@
             
 
             <VerticalStackLayout x:Name="TodayGroup" Grid.Row="1" Spacing="10">
-                <!-- favourites, main card, three small squares -->
+                <!-- Favourites, main card, three small squares -->
                                 
                 <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *" ColumnSpacing="10"> <!-- Add a new col def for every item added to favourites -->
-                    <Label Grid.Column="0" Text="Galway" BackgroundColor="Red"/>
-                    <Label Grid.Column="1" Text="Cork" BackgroundColor="Red"/>
-                    <Label Grid.Column="2" Text="Dublin" BackgroundColor="Red"/>
-                    <Label Grid.Column="3" Text="Kerry" BackgroundColor="Red"/>
+                    <Label Grid.Column="0" Text="Favourite 1"/>
+                    <Label Grid.Column="1" Text="Favourite 2"/>
+                    <Label Grid.Column="2" Text="Favourite 3"/>
+                    <Label Grid.Column="3" Text="Favourite 4"/>
                 </Grid>
 
                 <Grid x:Name="MainCardGrid"> <!-- Displays the temp, weather icon, last updated, location-->
                     <Grid ColumnDefinitions="*, *"
                           RowDefinitions="*, *, *, *">
-                        <Label Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Text="Icon Display" BackgroundColor="Purple" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Text="Icon Display" HorizontalOptions="Center" VerticalOptions="Center"/>
                         
-                        <Label Grid.Row="0" Grid.Column="1" Text="Location" BackgroundColor="Green"/>
-                        <Label Grid.Row="1" Grid.Column="1" Text="Temperature" BackgroundColor="Brown"/>
-                        <Label Grid.Row="2" Grid.Column="1" Text="Light Details" BackgroundColor="Purple"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding City.Name}"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentInfo.Temperature2m}"/>
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentInfo.ApparentTemperature, StringFormat='Feels like: {0}'}"/>
 
-                        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="Last Updated" BackgroundColor="Blue"/>
+                        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding ReceivedAt, StringFormat='Last Updated: {0}'}"/>
                     </Grid>
                 </Grid>
 
-                <Grid x:Name="DetailsGrid" ColumnDefinitions="*, *, *" ColumnSpacing="20" > <!-- Displays Wind speed, humidity & precipitation -->
-                    <Label Grid.Column="0" Text="Wind Speed" BackgroundColor="Blue"/>
-                    <Label Grid.Column="1" Text="Humidity" BackgroundColor="Green"/>
-                    <Label Grid.Column="2" Text="Precipitation" BackgroundColor="Brown"/>
+                <Grid x:Name="DetailsGrid" ColumnDefinitions="*, *, *" ColumnSpacing="20" > <!-- Displays wind speed, humidity & precipitation -->
+                    <Label Grid.Column="0" Text="{Binding CurrentInfo.WindSpeed10m, StringFormat='Wind Speed: {0}'}"/>
+                    <Label Grid.Column="1" Text="{Binding CurrentInfo.RelativeHumidity2m, StringFormat='Humidity: {0}'}"/>
+                    <Label Grid.Column="2" Text="{Binding CurrentInfo.Precipitation, StringFormat='Precipitation: {0}'}"/>
                 </Grid>
 
             </VerticalStackLayout>
 
             <VerticalStackLayout x:Name="UpcomingGroup" Grid.Row="1" Grid.Column="1" Spacing="10">
-                <!-- forecast, next activity, credit -->
-                <Grid x:Name="ForecastPreview" ColumnDefinitions="*, *, *, *, *" RowDefinitions="*, *, *" BackgroundColor="DeepPink">
-                    <Label Grid.Row="0" Grid.Column="0" Text="Mon"/>
-                    <Label Grid.Row="0" Grid.Column="1" Text="Tue"/>
-                    <Label Grid.Row="0" Grid.Column="2" Text="Wed"/>
-                    <Label Grid.Row="0" Grid.Column="3" Text="Thur"/>
-                    <Label Grid.Row="0" Grid.Column="4" Text="Fri"/>
+                <!-- Forecast, next activity, credit -->
+                <Grid x:Name="ForecastPreview" ColumnDefinitions="*, *, *, *, *" RowDefinitions="*, *, *">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Day 1"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text="Day 2"/>
+                    <Label Grid.Row="0" Grid.Column="2" Text="Day 3"/>
+                    <Label Grid.Row="0" Grid.Column="3" Text="Day 4"/>
+                    <Label Grid.Row="0" Grid.Column="4" Text="Day 5"/>
 
-                    <Label Grid.Row="1" Grid.Column="0" Text="0"/>
-                    <Label Grid.Row="1" Grid.Column="1" Text="0"/>
-                    <Label Grid.Row="1" Grid.Column="2" Text="0"/>
-                    <Label Grid.Row="1" Grid.Column="3" Text="0"/>
-                    <Label Grid.Row="1" Grid.Column="4" Text="0"/>
+                    <Label Grid.Row="1" Grid.Column="0" Text="{Binding DailyInfo.Temperature2mMax[0]}"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding DailyInfo.Temperature2mMax[1]}"/>
+                    <Label Grid.Row="1" Grid.Column="2" Text="{Binding DailyInfo.Temperature2mMax[2]}"/>
+                    <Label Grid.Row="1" Grid.Column="3" Text="{Binding DailyInfo.Temperature2mMax[3]}"/>
+                    <Label Grid.Row="1" Grid.Column="4" Text="{Binding DailyInfo.Temperature2mMax[4]}"/>
                 </Grid>
 
                 <Grid x:Name="ActivityPlannerPreview" RowDefinitions="*, *, *" ColumnDefinitions="*, *">
@@ -71,6 +71,8 @@
                     <Label Grid.Row="1" Grid.Column="1" Text="Status"/>
 
                 </Grid>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Text="Weather data provided by Open-Meteo.com"/>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Text="Project created by Eoin Maloney"/>
             </VerticalStackLayout>
             
             

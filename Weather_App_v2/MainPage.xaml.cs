@@ -8,7 +8,7 @@
             InitializeComponent();
 
             SizeChanged += OnPageSizeChanged; // Size changed event adds OnPageSizeChanged method from below
-       
+            
         }
 
         private void OnPageSizeChanged(object? sender, EventArgs e) // Event handler for the SizeChanged event which is triggered when the size of the page changes
@@ -28,5 +28,78 @@
         {
             await Shell.Current.GoToAsync("locations");
         }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing(); // Initalises when page appears
+
+            await Task.Delay(500); // Delay to allow the UI to render before fetching weather data
+
+            Cities cities = new Cities();
+            City first = cities.CitiesList.FirstOrDefault();
+
+            SaveService saveService = new SaveService();
+            SaveData saved = await saveService.LoadAsync(first.Name);   // 1. Load first
+
+            WeatherResponse weather = null;
+
+            if (saved != null && (DateTime.Now - saved.ReceivedAt).TotalMinutes < 30)
+            {
+                // 2. Recent save: use it if age is less than 30 minutes
+                weather = new WeatherResponse
+                {
+                    Current = saved.CurrentInfo,
+                    CurrentUnits = saved.CurrentUnits,
+                    Daily = saved.DailyInfo,
+                    DailyUnits = saved.DailyUnits
+                };
+                BindingContext = saved;
+            }
+            else
+            {
+                // 3. No recent save: fetch
+                WeatherService service = new WeatherService();
+                weather = await service.GetWeatherAsync(first);
+
+                if (weather != null)
+                {
+                    
+                    // 4. Fetched successfully: save it with the new time
+                    SaveData saveData = new SaveData
+                    {
+                        City = first,
+                        CurrentInfo = weather.Current,
+                        CurrentUnits = weather.CurrentUnits,
+                        DailyInfo = weather.Daily,
+                        DailyUnits = weather.DailyUnits,
+                        ReceivedAt = DateTime.Now
+                    };
+
+                    BindingContext = saveData;
+                    await saveService.SaveAsync(saveData);
+                }
+                else if (saved != null)
+                {
+                    // 5. Fetch failed but an old save exists: use it
+                    weather = new WeatherResponse
+                    {
+                        Current = saved.CurrentInfo,
+                        CurrentUnits = saved.CurrentUnits,
+                        Daily = saved.DailyInfo,
+                        DailyUnits = saved.DailyUnits
+                    };
+                    BindingContext = saved;
+                }
+            }
+
+            if (weather == null)
+            {
+                await DisplayAlert("Error", "Unable to retrieve weather data.", "OK");
+                return;
+            }
+          
+        }
+
+
     }
 }
