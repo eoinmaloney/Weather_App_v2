@@ -30,3 +30,5 @@
 - Converted weather codes into their string formats as displayed in the open metro documentation
 - Displayed units beside Wind speed, precipitation & humidity labels
 - Displayed Icon to reflect shown weather on main page
+- Displayed the cities from Cities.CitiesList as cards on the locations page
+- Saved the selected city in preferences and goes back to main page after selection
