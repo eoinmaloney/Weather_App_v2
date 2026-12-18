@@ -2,7 +2,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Weather_App_v2.LocationsPage"
              Title="LocationsPage">
-    <VerticalStackLayout>
-        
-    </VerticalStackLayout>
+    <ContentPage.Resources>
+        <Color x:Key="PageBackground">#1E1B2E</Color>
+        <Color x:Key="CardBackground">#2B2740</Color>
+        <Color x:Key="MainText">#F4F1FF</Color>
+        <Color x:Key="Accent">#FF8A5B</Color>
+        <Color x:Key="SecondaryText">#B8B2D6</Color>
+        <Color x:Key="Highs">#FFC29E</Color>
+        <Color x:Key="Lows">#9CCBFF</Color>
+    </ContentPage.Resources>
+
+    
+    <CollectionView x:Name="CityList" SelectionMode="Single" SelectionChanged="CityList_SelectionChanged" BackgroundColor="{StaticResource PageBackground}" >
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid Padding="20" ColumnDefinitions="*, 3*, *">
+                    <Grid Margin="80,8" Grid.Column="1" BackgroundColor="{StaticResource CardBackground}">
+                        <Label Text="{Binding Name}" FontSize="20" HorizontalTextAlignment="Center" Padding="20" TextColor="{StaticResource MainText}"/>
+                    </Grid>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    
 </ContentPage>

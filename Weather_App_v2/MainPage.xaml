@@ -21,8 +21,7 @@
         <Grid x:Name="PageGrid" Padding="16" Margin="10" RowSpacing="10" ColumnSpacing="16" 
           ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" BackgroundColor="{StaticResource PageBackground}">
             <Grid RowDefinitions="*,*" Grid.ColumnSpan="2">
-                <Label Grid.Row="0" Text="Irish Weather App" FontSize="22" HorizontalTextAlignment="Center"/>
-                <SearchBar Grid.Row="1" Grid.ColumnSpan="2" x:Name="SearchBar" Placeholder="Search for a city"/>
+                <Label Grid.Row="0" Text="Irish Weather App" FontSize="30" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
             </Grid>
 
 
@@ -41,8 +40,8 @@
                           RowDefinitions="*, *, *, *">
                         <Label x:Name="WeatherIconLabel" Grid.Column="0" Grid.RowSpan="3" HorizontalOptions="Center" VerticalOptions="Center" FontSize="100"/>
                         
-                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding City.Name}" FontSize="20" HorizontalTextAlignment="Center"/>
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentInfo.Temperature2m, StringFormat='{0}°'}" FontSize="30" HorizontalTextAlignment="Center" TextColor="{StaticResource MainText}"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding City.Name}" FontSize="20" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentInfo.Temperature2m, StringFormat='{0}°'}" FontSize="30" FontAttributes="Bold" HorizontalTextAlignment="Center" TextColor="{StaticResource MainText}"/>
                         <Grid Grid.Row="2" Grid.Column="1" RowDefinitions="*, *">
                             <Label Grid.Row="0" Text="{Binding CurrentInfo.ApparentTemperature, StringFormat='Feels like: {0}'}" FontSize="15" HorizontalTextAlignment="Center" TextColor="{StaticResource SecondaryText}"/>
                             <Label x:Name="WeatherDescriptionLabel" Grid.Row="1" Text="" FontSize="15" HorizontalTextAlignment="Center" TextColor="{StaticResource SecondaryText}"/>
