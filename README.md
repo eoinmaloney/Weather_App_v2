@@ -20,3 +20,13 @@
 - Displayed the current weather values for Dublin as a starter test w/ context binding
 - Displayed several upcoming days max temp (Will add other values later) w/ context binding
 - Added credit for API and my own name as the creator of the project
+
+17/12/26
+- Restyled the main page to look a lot more appealing
+- Added a loading indicator for when user has no internet connection as well as while waiting for API response
+
+18/12/26
+- Changed Time object in WeatherResponse data type to List<DateTime> so the app displays short form day names instead   of "Day x" placeholder
+- Converted weather codes into their string formats as displayed in the open metro documentation
+- Displayed units beside Wind speed, precipitation & humidity labels
+- Displayed Icon to reflect shown weather on main page
