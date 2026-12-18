@@ -33,54 +33,32 @@
         {
             base.OnAppearing(); // Initalises when page appears
 
-            await Task.Delay(500); // Delay to allow the UI to render before fetching weather data
+            LoadingIndicator.IsVisible = true; // Shows the loading indicator while fetching weather data
+            LoadingIndicator.IsRunning = true; // Starts the loading indicator while fetching weather data
 
-            Cities cities = new Cities();
-            City first = cities.CitiesList.FirstOrDefault();
-
-            SaveService saveService = new SaveService();
-            SaveData saved = await saveService.LoadAsync(first.Name);   // 1. Load first
-
-            WeatherResponse weather = null;
-
-            if (saved != null && (DateTime.Now - saved.ReceivedAt).TotalMinutes < 30)
+            void LabelUpdater(int code)
             {
-                // 2. Recent save: use it if age is less than 30 minutes
-                weather = new WeatherResponse
-                {
-                    Current = saved.CurrentInfo,
-                    CurrentUnits = saved.CurrentUnits,
-                    Daily = saved.DailyInfo,
-                    DailyUnits = saved.DailyUnits
-                };
-                BindingContext = saved;
+                var (description, icon) = GetWeatherDescription(code);
+                WeatherDescriptionLabel.Text = description;
+                WeatherIconLabel.Text = icon;
             }
-            else
+
+            try
             {
-                // 3. No recent save: fetch
-                WeatherService service = new WeatherService();
-                weather = await service.GetWeatherAsync(first);
+                await Task.Delay(500); // Delay to allow the UI to render before fetching weather data
 
-                if (weather != null)
-                {
-                    
-                    // 4. Fetched successfully: save it with the new time
-                    SaveData saveData = new SaveData
-                    {
-                        City = first,
-                        CurrentInfo = weather.Current,
-                        CurrentUnits = weather.CurrentUnits,
-                        DailyInfo = weather.Daily,
-                        DailyUnits = weather.DailyUnits,
-                        ReceivedAt = DateTime.Now
-                    };
+                Cities cities = new Cities();
+                City first = cities.CitiesList.FirstOrDefault();
 
-                    BindingContext = saveData;
-                    await saveService.SaveAsync(saveData);
-                }
-                else if (saved != null)
+                SaveService saveService = new SaveService();
+                SaveData saved = await saveService.LoadAsync(first.Name);   // 1. Load first
+
+                WeatherResponse weather = null;
+
+                if (saved != null && (DateTime.Now - saved.ReceivedAt).TotalMinutes < 30)
                 {
-                    // 5. Fetch failed but an old save exists: use it
+                    // 2. Recent save: use it if age is less than 30 minutes
+
                     weather = new WeatherResponse
                     {
                         Current = saved.CurrentInfo,
@@ -89,15 +67,127 @@
                         DailyUnits = saved.DailyUnits
                     };
                     BindingContext = saved;
+
                 }
+                else
+                {
+                    // 3. No recent save: fetch
+                    WeatherService service = new WeatherService();
+                    weather = await service.GetWeatherAsync(first);
+
+                    if (weather != null)
+                    {
+
+                        // 4. Fetched successfully: save it with the new time
+                        SaveData saveData = new SaveData
+                        {
+                            City = first,
+                            CurrentInfo = weather.Current,
+                            CurrentUnits = weather.CurrentUnits,
+                            DailyInfo = weather.Daily,
+                            DailyUnits = weather.DailyUnits,
+                            ReceivedAt = DateTime.Now
+                        };
+
+                        BindingContext = saveData;
+                        await saveService.SaveAsync(saveData);
+
+                    }
+                    else if (saved != null)
+                    {
+                        // 5. Fetch failed but an old save exists: use it
+                        weather = new WeatherResponse
+                        {
+                            Current = saved.CurrentInfo,
+                            CurrentUnits = saved.CurrentUnits,
+                            Daily = saved.DailyInfo,
+                            DailyUnits = saved.DailyUnits
+                        };
+                        BindingContext = saved;
+
+                    }
+                }
+
+                if (weather == null)
+                {
+                    await DisplayAlert("Error", "Unable to retrieve weather data.", "OK");
+                    return;
+                }
+                LabelUpdater(weather.Current.WeatherCode ?? -1); // -1 isnt a valid code, so it will return "Unknown" if the code is null
+            }
+            finally
+            {
+                LoadingIndicator.IsVisible = false; // Always hides the loading indicator once weather data is retrieved
+                LoadingIndicator.IsRunning = false;
+            }
+        }
+
+        public (string description, string icon) GetWeatherDescription(int code) // In reference to the weather codes from the Open Metro API documentation
+        {
+            switch (code)
+            {
+                case 0:
+                    return ("Clear sky", "☀️");
+                case 1:
+                    return ("Mainly clear", "🌤️");
+                case 2:
+                    return ("Partly cloudy", "⛅");
+                case 3:
+                    return ("Overcast", "☁️");
+                case 45:
+                    return ("Fog", "🌫️");
+                case 48:
+                    return ("Depositing rime fog", "🧊");
+                case 51:
+                    return ("Light drizzle", "🌦️");
+                case 53:
+                    return ("Moderate drizzle", "🌧️");
+                case 55:
+                    return ("Dense drizzle", "⛈️");
+                case 56:
+                    return ("Light freezing drizzle", "🌨️");
+                case 57:
+                    return ("Moderate freezing drizzle", "🌧️");
+                case 61:
+                    return ("Slight rain", "🌦️");
+                case 63:
+                    return ("Moderate rain", "🌧️");
+                case 65:
+                    return ("Heavy rain", "⛈️");
+                case 66:
+                    return ("Light freezing rain", "🌨️");
+                case 67:
+                    return ("Moderate freezing rain", "🌧️");
+                case 71:
+                    return ("Slight snow fall", "🌨️");
+                case 73:
+                    return ("Moderate snow fall", "🌨️");
+                case 75:
+                    return ("Heavy snow fall", "🌨️");
+                case 77:
+                    return ("Snow grains", "🌨️");
+                case 80:
+                    return ("Slight rain showers", "🌦️");
+                case 81:
+                    return ("Moderate rain showers", "🌧️");
+                case 82:
+                    return ("Heavy rain showers", "⛈️");
+                case 85:
+                    return ("Slight snow showers", "🌨️");
+                case 86:
+                    return ("Heavy snow showers", "🌨️");
+                case 95:
+                    return ("Thunderstorm", "⛈️");
+                case 96:
+                    return ("Thunderstorm with slight hail", "⛈️");
+                case 97:
+                    return ("Thunderstorm with heavy hail", "⛈️");
+                case 99:
+                    return ("Thunderstorm with hail", "⛈️");
+                default:
+                    return ("Unknown", "❓");
             }
 
-            if (weather == null)
-            {
-                await DisplayAlert("Error", "Unable to retrieve weather data.", "OK");
-                return;
-            }
-          
         }
 
 

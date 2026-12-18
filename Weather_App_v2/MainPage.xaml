@@ -2,6 +2,15 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Weather_App_v2.MainPage">
+    <ContentPage.Resources>
+        <Color x:Key="PageBackground">#1E1B2E</Color>
+        <Color x:Key="CardBackground">#2B2740</Color>
+        <Color x:Key="MainText">#F4F1FF</Color>
+        <Color x:Key="Accent">#FF8A5B</Color>
+        <Color x:Key="SecondaryText">#B8B2D6</Color>
+        <Color x:Key="Highs">#FFC29E</Color>
+        <Color x:Key="Lows">#9CCBFF</Color>
+    </ContentPage.Resources>
 
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Locations" Clicked="Locations_Clicked"/>
@@ -9,59 +18,96 @@
     
     <ScrollView>
 
-        <Grid x:Name="PageGrid" Padding="16" Margin="10" RowSpacing="10" ColumnSpacing="16 " BackgroundColor="#2d2d2d"
-          ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
-            <Grid RowDefinitions="*,*">
-                <Label Grid.Row="0" Grid.ColumnSpan="2" Text="Irish Weather App" FontSize="22" HorizontalTextAlignment="Center"/>
+        <Grid x:Name="PageGrid" Padding="16" Margin="10" RowSpacing="10" ColumnSpacing="16" 
+          ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" BackgroundColor="{StaticResource PageBackground}">
+            <Grid RowDefinitions="*,*" Grid.ColumnSpan="2">
+                <Label Grid.Row="0" Text="Irish Weather App" FontSize="22" HorizontalTextAlignment="Center"/>
                 <SearchBar Grid.Row="1" Grid.ColumnSpan="2" x:Name="SearchBar" Placeholder="Search for a city"/>
             </Grid>
-            
 
-            <VerticalStackLayout x:Name="TodayGroup" Grid.Row="1" Spacing="10">
+
+            <VerticalStackLayout x:Name="TodayGroup" Grid.Row="1" Spacing="10" Padding="5" BackgroundColor="{StaticResource CardBackground}">
                 <!-- Favourites, main card, three small squares -->
                                 
-                <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *" ColumnSpacing="10"> <!-- Add a new col def for every item added to favourites -->
-                    <Label Grid.Column="0" Text="Favourite 1"/>
-                    <Label Grid.Column="1" Text="Favourite 2"/>
-                    <Label Grid.Column="2" Text="Favourite 3"/>
-                    <Label Grid.Column="3" Text="Favourite 4"/>
+                <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *" ColumnSpacing="10" BackgroundColor="{StaticResource Accent}"> <!-- Add a new col def for every item added to favourites -->
+                    <Label Grid.Column="0" Text="Favourite 1" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Column="1" Text="Favourite 2" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Column="2" Text="Favourite 3" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Column="3" Text="Favourite 4" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
                 </Grid>
 
                 <Grid x:Name="MainCardGrid"> <!-- Displays the temp, weather icon, last updated, location-->
                     <Grid ColumnDefinitions="*, *"
                           RowDefinitions="*, *, *, *">
-                        <Label Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" Text="Icon Display" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label x:Name="WeatherIconLabel" Grid.Column="0" Grid.RowSpan="3" HorizontalOptions="Center" VerticalOptions="Center" FontSize="100"/>
                         
-                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding City.Name}"/>
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentInfo.Temperature2m}"/>
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CurrentInfo.ApparentTemperature, StringFormat='Feels like: {0}'}"/>
-
-                        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding ReceivedAt, StringFormat='Last Updated: {0}'}"/>
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding City.Name}" FontSize="20" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CurrentInfo.Temperature2m, StringFormat='{0}°'}" FontSize="30" HorizontalTextAlignment="Center" TextColor="{StaticResource MainText}"/>
+                        <Grid Grid.Row="2" Grid.Column="1" RowDefinitions="*, *">
+                            <Label Grid.Row="0" Text="{Binding CurrentInfo.ApparentTemperature, StringFormat='Feels like: {0}'}" FontSize="15" HorizontalTextAlignment="Center" TextColor="{StaticResource SecondaryText}"/>
+                            <Label x:Name="WeatherDescriptionLabel" Grid.Row="1" Text="" FontSize="15" HorizontalTextAlignment="Center" TextColor="{StaticResource SecondaryText}"/>
+                        </Grid>
+                        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="{Binding ReceivedAt, StringFormat='Last Updated: {0}'}" FontSize="10" TextColor="{StaticResource SecondaryText}"/>
                     </Grid>
                 </Grid>
 
                 <Grid x:Name="DetailsGrid" ColumnDefinitions="*, *, *" ColumnSpacing="20" > <!-- Displays wind speed, humidity & precipitation -->
-                    <Label Grid.Column="0" Text="{Binding CurrentInfo.WindSpeed10m, StringFormat='Wind Speed: {0}'}"/>
-                    <Label Grid.Column="1" Text="{Binding CurrentInfo.RelativeHumidity2m, StringFormat='Humidity: {0}'}"/>
-                    <Label Grid.Column="2" Text="{Binding CurrentInfo.Precipitation, StringFormat='Precipitation: {0}'}"/>
+                    <Grid RowDefinitions="*, *" Grid.Column="0">
+                        <Label Grid.Row="0" Text="Wind Speed"/>
+                        <HorizontalStackLayout Grid.Row="1">
+                            <Label Text="{Binding CurrentInfo.WindSpeed10m}"/>
+                            <Label Text="{Binding CurrentUnits.WindSpeed10mUnit}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <Grid RowDefinitions="*, *" Grid.Column="1">
+                        <Label Grid.Row="0" Text="Humidity"/>
+                        <HorizontalStackLayout Grid.Row="1">
+                            <Label Text="{Binding CurrentInfo.RelativeHumidity2m}"/>
+                            <Label Text="{Binding CurrentUnits.RelativeHumidity2mUnit}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <Grid RowDefinitions="*, *" Grid.Column="2">
+                        <Label Grid.Row="0" Text="Precipitation"/>
+                        <HorizontalStackLayout Grid.Row="1">
+                            <Label Text="{Binding CurrentInfo.Precipitation}"/>
+                            <Label Text="{Binding CurrentUnits.PrecipitationUnit}"/>
+                        </HorizontalStackLayout>
+                    </Grid>
                 </Grid>
 
             </VerticalStackLayout>
 
-            <VerticalStackLayout x:Name="UpcomingGroup" Grid.Row="1" Grid.Column="1" Spacing="10">
+            <VerticalStackLayout x:Name="UpcomingGroup" Grid.Row="1" Grid.Column="1" Spacing="10" Padding="5" BackgroundColor="{StaticResource CardBackground}">
                 <!-- Forecast, next activity, credit -->
-                <Grid x:Name="ForecastPreview" ColumnDefinitions="*, *, *, *, *" RowDefinitions="*, *, *">
-                    <Label Grid.Row="0" Grid.Column="0" Text="Day 1"/>
-                    <Label Grid.Row="0" Grid.Column="1" Text="Day 2"/>
-                    <Label Grid.Row="0" Grid.Column="2" Text="Day 3"/>
-                    <Label Grid.Row="0" Grid.Column="3" Text="Day 4"/>
-                    <Label Grid.Row="0" Grid.Column="4" Text="Day 5"/>
+                <Grid x:Name="ForecastPreview" ColumnDefinitions="*, *, *, *, *" RowDefinitions="*, *, *, *, *">
+                    
+                    <!-- Days -->
+                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding DailyInfo.Time[0], StringFormat='{0:ddd}'}" HorizontalTextAlignment="Center" FontSize="15" Padding="5" BackgroundColor="{StaticResource Accent}" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding DailyInfo.Time[1], StringFormat='{0:ddd}'}" HorizontalTextAlignment="Center" FontSize="15" Padding="5" BackgroundColor="{StaticResource Accent}" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Row="0" Grid.Column="2" Text="{Binding DailyInfo.Time[2], StringFormat='{0:ddd}'}" HorizontalTextAlignment="Center" FontSize="15" Padding="5" BackgroundColor="{StaticResource Accent}" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Row="0" Grid.Column="3" Text="{Binding DailyInfo.Time[3], StringFormat='{0:ddd}'}" HorizontalTextAlignment="Center" FontSize="15" Padding="5" BackgroundColor="{StaticResource Accent}" TextColor="{StaticResource CardBackground}"/>
+                    <Label Grid.Row="0" Grid.Column="4" Text="{Binding DailyInfo.Time[4], StringFormat='{0:ddd}'}" HorizontalTextAlignment="Center" FontSize="15" Padding="5" BackgroundColor="{StaticResource Accent}" TextColor="{StaticResource CardBackground}"/>
 
-                    <Label Grid.Row="1" Grid.Column="0" Text="{Binding DailyInfo.Temperature2mMax[0]}"/>
-                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding DailyInfo.Temperature2mMax[1]}"/>
-                    <Label Grid.Row="1" Grid.Column="2" Text="{Binding DailyInfo.Temperature2mMax[2]}"/>
-                    <Label Grid.Row="1" Grid.Column="3" Text="{Binding DailyInfo.Temperature2mMax[3]}"/>
-                    <Label Grid.Row="1" Grid.Column="4" Text="{Binding DailyInfo.Temperature2mMax[4]}"/>
+                    <!-- Highs -->
+                    <Label Grid.Row="1" Grid.Column="0" Text="{Binding DailyInfo.Temperature2mMax[0], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="18" TextColor="{StaticResource Highs}"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding DailyInfo.Temperature2mMax[1], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="18" TextColor="{StaticResource Highs}"/>
+                    <Label Grid.Row="1" Grid.Column="2" Text="{Binding DailyInfo.Temperature2mMax[2], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="18" TextColor="{StaticResource Highs}"/>
+                    <Label Grid.Row="1" Grid.Column="3" Text="{Binding DailyInfo.Temperature2mMax[3], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="18" TextColor="{StaticResource Highs}"/>
+                    <Label Grid.Row="1" Grid.Column="4" Text="{Binding DailyInfo.Temperature2mMax[4], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="18" TextColor="{StaticResource Highs}"/>
+                    
+                    <!-- Lows -->
+                    <Label Grid.Row="2" Grid.Column="0" Text="{Binding DailyInfo.Temperature2mMin[0], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="13" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding DailyInfo.Temperature2mMin[1], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="13" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="2" Grid.Column="2" Text="{Binding DailyInfo.Temperature2mMin[2], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="13" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="2" Grid.Column="3" Text="{Binding DailyInfo.Temperature2mMin[3], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="13" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="2" Grid.Column="4" Text="{Binding DailyInfo.Temperature2mMin[4], StringFormat='{0}°'}" HorizontalTextAlignment="Center" FontSize="13" TextColor="{StaticResource Lows}"/>
+                    
+                    <!-- Precipitation -->
+                    <Label Grid.Row="3" Grid.Column="0" Text="{Binding DailyInfo.PrecipitationProbability[0], StringFormat='💧 {0}%'}" HorizontalTextAlignment="Center" FontSize="10" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding DailyInfo.PrecipitationProbability[1], StringFormat='💧 {0}%'}" HorizontalTextAlignment="Center" FontSize="10" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="3" Grid.Column="2" Text="{Binding DailyInfo.PrecipitationProbability[2], StringFormat='💧 {0}%'}" HorizontalTextAlignment="Center" FontSize="10" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="3" Grid.Column="3" Text="{Binding DailyInfo.PrecipitationProbability[3], StringFormat='💧 {0}%'}" HorizontalTextAlignment="Center" FontSize="10" TextColor="{StaticResource Lows}"/>
+                    <Label Grid.Row="3" Grid.Column="4" Text="{Binding DailyInfo.PrecipitationProbability[4], StringFormat='💧 {0}%'}" HorizontalTextAlignment="Center" FontSize="10" TextColor="{StaticResource Lows}"/>
                 </Grid>
 
                 <Grid x:Name="ActivityPlannerPreview" RowDefinitions="*, *, *" ColumnDefinitions="*, *">
@@ -71,11 +117,20 @@
                     <Label Grid.Row="1" Grid.Column="1" Text="Status"/>
 
                 </Grid>
-                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Text="Weather data provided by Open-Meteo.com"/>
-                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Text="Project created by Eoin Maloney"/>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Padding="30, 30, 30, 0" HorizontalTextAlignment="Center" Text="Weather data provided by Open-Meteo.com" TextColor="{StaticResource SecondaryText}"/>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" HorizontalTextAlignment="Center" Text="Project created by Eoin Maloney" TextColor="{StaticResource SecondaryText}"/>
             </VerticalStackLayout>
-            
-            
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                   Grid.Row="0"
+                   Grid.RowSpan="2"
+                   Grid.ColumnSpan="2"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   WidthRequest="60" HeightRequest="60"
+                   Color="{StaticResource Accent}"
+                   IsRunning="False"
+                   IsVisible="False"/>
         </Grid>
     </ScrollView>
 

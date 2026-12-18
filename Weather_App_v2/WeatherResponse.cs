@@ -50,7 +50,7 @@ namespace Weather_App_v2
     public class DailyInfo
     {
         [JsonPropertyName("time")]
-        public List<string> Time { get; set; }
+        public List<DateTime> Time { get; set; }
 
         [JsonPropertyName("weather_code")]
         public List<int?> WeatherCode { get; set; }
