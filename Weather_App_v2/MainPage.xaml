@@ -28,7 +28,7 @@
             <VerticalStackLayout x:Name="TodayGroup" Grid.Row="1" Spacing="10" Padding="5" BackgroundColor="{StaticResource CardBackground}">
                 <!-- Favourites, main card, three small squares -->
                                 
-                <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *" ColumnSpacing="10" BackgroundColor="{StaticResource Accent}"> <!-- Add a new col def for every item added to favourites -->
+                <Grid x:Name="FavouritesGrid" ColumnDefinitions="*, *, *, *, *" ColumnSpacing="10" BackgroundColor="{StaticResource Accent}"> <!-- Add a new col def for every item added to favourites -->
                     <Label Grid.Column="0" Text="Favourite 1" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
                     <Label Grid.Column="1" Text="Favourite 2" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
                     <Label Grid.Column="2" Text="Favourite 3" HorizontalTextAlignment="Center" FontSize="15" Padding="5" TextColor="{StaticResource CardBackground}"/>
@@ -116,7 +116,7 @@
                     <Label Grid.Row="1" Grid.Column="1" Text="Status"/>
 
                 </Grid>
-                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Padding="30, 30, 30, 0" HorizontalTextAlignment="Center" Text="Weather data provided by Open-Meteo.com" TextColor="{StaticResource SecondaryText}"/>
+                <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" Padding="30, 30, 30, 0" HorizontalTextAlignment="Center" Text="Weather data provided by https://open-meteo.com" TextColor="{StaticResource SecondaryText}"/>
                 <Label Grid.Row="2" Grid.ColumnSpan="2" FontSize="9" HorizontalTextAlignment="Center" Text="Project created by Eoin Maloney" TextColor="{StaticResource SecondaryText}"/>
             </VerticalStackLayout>
 

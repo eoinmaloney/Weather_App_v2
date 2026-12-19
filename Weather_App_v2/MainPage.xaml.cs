@@ -2,7 +2,6 @@
 {
     public partial class MainPage : ContentPage
     {
-        private City currentCity; // Stores the currently selected city
         public MainPage()
         {
             InitializeComponent();
@@ -32,7 +31,12 @@
         protected override async void OnAppearing()
         {
             base.OnAppearing(); // Initalises when page appears
+            await LoadFavouritesAsync();
+            await LoadWeatherAsync();
+        }
 
+        private async Task LoadWeatherAsync()
+        {
             LoadingIndicator.IsVisible = true; // Shows the loading indicator while fetching weather data
             LoadingIndicator.IsRunning = true; // Starts the loading indicator while fetching weather 
 
@@ -47,12 +51,12 @@
             {
                 await Task.Delay(500); // Delay to allow the UI to render before fetching weather data
 
+                await LoadFavouritesAsync();
+
                 Cities cities = new Cities();
-                City first = cities.CitiesList.FirstOrDefault();
 
                 string selectedCityName = Preferences.Get("SelectedCity", null); // Retrieves the selected city name from preferences, sets null to default if no city is selected
                 City current = cities.CitiesList[0];
-                currentCity = current;
 
                 foreach (City city in cities.CitiesList)
                 {
@@ -133,6 +137,34 @@
                 LoadingIndicator.IsVisible = false; // Always hides the loading indicator once weather data is retrieved
                 LoadingIndicator.IsRunning = false;
             }
+        }
+
+        private async Task LoadFavouritesAsync()
+        {
+            FavouritesService favouritesService = new FavouritesService();
+            List<string> favourites = await favouritesService.LoadAsync();
+
+            FavouritesGrid.Children.Clear(); // Removes overlapping elements
+
+            int gridIndex = 0;
+
+            foreach (string favourite in favourites)
+            {
+                Button button = new Button { Text = favourite};
+                button.FontSize = 15;
+                button.BackgroundColor = (Color)Resources["Accent"];
+                button.Clicked += Favourite_Clicked;
+                Grid.SetColumn(button, gridIndex);
+                FavouritesGrid.Children.Add(button);
+                gridIndex++;
+            }
+        }
+
+        private async void Favourite_Clicked(object sender, EventArgs e)
+        {
+            string cityName = (sender as Button).Text;
+            Preferences.Set("SelectedCity", cityName);
+            await LoadWeatherAsync();
         }
 
         public (string description, string icon) GetWeatherDescription(int code) // In reference to the weather codes from the Open Metro API documentation
