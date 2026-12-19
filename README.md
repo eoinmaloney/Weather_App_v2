@@ -35,3 +35,8 @@
 - Added FavouritesService to load/save favourite city names as JSON in the app data folder
 - Handled missing file without crashing
 - Added star buttons on the locations page to add location to favourites (Not removable yet)
+
+19/12/26
+- Created buttons that display on main page for favourites which display respective cities
+- Moved weather loading outside of OnAppearing() to descale it and make it easier to call
+- Updated credit to show website link
