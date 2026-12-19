@@ -15,6 +15,25 @@ public partial class LocationsPage : ContentPage
 		
 		Preferences.Set("SelectedCity", picked.Name); // Saves the selected city name to preferences
         await Shell.Current.GoToAsync(".."); // Navigates back to the previous page
-    }	
+    }
 
+    private async void FavouritesButton_Clicked(object sender, EventArgs e)
+    {
+        City city = (sender as Button).BindingContext as City;
+
+        FavouritesService favouritesService = new FavouritesService();
+        List<string> favourites = await favouritesService.LoadAsync();
+
+        if (!favourites.Contains(city.Name))
+        {
+            favourites.Add(city.Name);
+            await favouritesService.SaveAsync(favourites);
+            await DisplayAlert("Favourites", city.Name + " added to favourites", "OK");
+        }
+        else
+        {
+            await DisplayAlert("Favourites", city.Name + " is already added to favourites", "OK");
+        }
+
+    }
 }

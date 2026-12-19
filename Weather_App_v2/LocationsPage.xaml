@@ -16,9 +16,10 @@
     <CollectionView x:Name="CityList" SelectionMode="Single" SelectionChanged="CityList_SelectionChanged" BackgroundColor="{StaticResource PageBackground}" >
         <CollectionView.ItemTemplate>
             <DataTemplate>
-                <Grid Padding="20" ColumnDefinitions="*, 3*, *">
-                    <Grid Margin="80,8" Grid.Column="1" BackgroundColor="{StaticResource CardBackground}">
-                        <Label Text="{Binding Name}" FontSize="20" HorizontalTextAlignment="Center" Padding="20" TextColor="{StaticResource MainText}"/>
+                <Grid Padding="20" ColumnDefinitions="*, 500*, *">
+                    <Grid ColumnDefinitions="7*, *" Margin="80,8" Grid.Column="1" BackgroundColor="{StaticResource CardBackground}">
+                        <Label Grid.Column="0" Text="{Binding Name}" FontSize="20" HorizontalTextAlignment="Center" Padding="20" TextColor="{StaticResource MainText}"/>
+                        <Button Grid.Column="1" Text="☆" FontSize="20" Clicked="FavouritesButton_Clicked"/>
                     </Grid>
                 </Grid>
             </DataTemplate>

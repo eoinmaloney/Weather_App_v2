@@ -2,7 +2,7 @@
 {
     public partial class MainPage : ContentPage
     {
-
+        private City currentCity; // Stores the currently selected city
         public MainPage()
         {
             InitializeComponent();
@@ -34,7 +34,7 @@
             base.OnAppearing(); // Initalises when page appears
 
             LoadingIndicator.IsVisible = true; // Shows the loading indicator while fetching weather data
-            LoadingIndicator.IsRunning = true; // Starts the loading indicator while fetching weather data
+            LoadingIndicator.IsRunning = true; // Starts the loading indicator while fetching weather 
 
             void LabelUpdater(int code)
             {
@@ -50,8 +50,21 @@
                 Cities cities = new Cities();
                 City first = cities.CitiesList.FirstOrDefault();
 
+                string selectedCityName = Preferences.Get("SelectedCity", null); // Retrieves the selected city name from preferences, sets null to default if no city is selected
+                City current = cities.CitiesList[0];
+                currentCity = current;
+
+                foreach (City city in cities.CitiesList)
+                {
+                    if (city.Name == selectedCityName)
+                    {
+                        current = city;
+                        break;
+                    }
+                }
+
                 SaveService saveService = new SaveService();
-                SaveData saved = await saveService.LoadAsync(first.Name);   // 1. Load first
+                SaveData saved = await saveService.LoadAsync(current.Name);   // 1. Load the selected city
 
                 WeatherResponse weather = null;
 
@@ -73,7 +86,7 @@
                 {
                     // 3. No recent save: fetch
                     WeatherService service = new WeatherService();
-                    weather = await service.GetWeatherAsync(first);
+                    weather = await service.GetWeatherAsync(current);
 
                     if (weather != null)
                     {
@@ -81,7 +94,7 @@
                         // 4. Fetched successfully: save it with the new time
                         SaveData saveData = new SaveData
                         {
-                            City = first,
+                            City = current,
                             CurrentInfo = weather.Current,
                             CurrentUnits = weather.CurrentUnits,
                             DailyInfo = weather.Daily,
