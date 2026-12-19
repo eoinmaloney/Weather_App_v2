@@ -26,7 +26,12 @@
 - Added a loading indicator for when user has no internet connection as well as while waiting for API response
 
 18/12/26
-- Changed Time object in WeatherResponse data type to List<DateTime> so the app displays short form day names instead   of "Day x" placeholder
+- Changed Time object in WeatherResponse data type to List<DateTime> so the app displays short form day names instead of "Day       x" placeholder
 - Converted weather codes into their string formats as displayed in the open metro documentation
 - Displayed units beside Wind speed, precipitation & humidity labels
 - Displayed Icon to reflect shown weather on main page
+- Displayed the cities from Cities.CitiesList as cards on the locations page
+- Saved the selected city in preferences and goes back to main page after selection
+- Added FavouritesService to load/save favourite city names as JSON in the app data folder
+- Handled missing file without crashing
+- Added star buttons on the locations page to add location to favourites (Not removable yet)
