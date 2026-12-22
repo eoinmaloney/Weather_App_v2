@@ -19,16 +19,33 @@ namespace Weather_App_v2
 
     public class SaveService
     {
+        private string GetPath(string cityName)
+        {
+            string fileName = cityName;
+            if (Preferences.Get("UseFahrenheit", false))
+            {
+                fileName += "_F";
+            }
+            if (Preferences.Get("UseMph", false))
+            {
+                fileName += "_mph";
+            }
+            if (Preferences.Get("UseInches", false))
+            {
+                fileName += "_inch";
+            }
+            return Path.Combine(FileSystem.AppDataDirectory, fileName + ".json");
+        }
         public async Task SaveAsync(SaveData data)
         {
-            string path = Path.Combine(FileSystem.AppDataDirectory, $"{data.City.Name}.json"); // Directory to the save file of each specific city
+            string path = GetPath(data.City.Name);
             string text = JsonSerializer.Serialize(data);
             await File.WriteAllTextAsync(path, text);
         }
 
         public async Task<SaveData> LoadAsync(string cityName)
         {
-            string path = Path.Combine(FileSystem.AppDataDirectory, $"{cityName}.json"); // Directory to the save file of each specific city
+            string path = GetPath(cityName); 
             if (!File.Exists(path))
                 return null;
 
@@ -48,5 +65,7 @@ namespace Weather_App_v2
             }
 
     }
+
+
 
 }

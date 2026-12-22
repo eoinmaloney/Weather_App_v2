@@ -33,6 +33,11 @@
             await Shell.Current.GoToAsync("compare");
         }
 
+        private async void Settings_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("settings");
+        }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing(); // Initalises when page appears
