@@ -14,6 +14,7 @@
 
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Locations" Clicked="Locations_Clicked"/>
+        <ToolbarItem Text="Compare" Clicked="Compare_Clicked"/>
     </ContentPage.ToolbarItems>
     
     <ScrollView>

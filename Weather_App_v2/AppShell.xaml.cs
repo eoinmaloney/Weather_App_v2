@@ -7,6 +7,7 @@
             InitializeComponent();
 
             Routing.RegisterRoute("locations", typeof(LocationsPage));
+            Routing.RegisterRoute("compare", typeof(ComparePage));
 
         }
 

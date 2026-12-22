@@ -28,6 +28,11 @@
             await Shell.Current.GoToAsync("locations");
         }
 
+        private async void Compare_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("compare");
+        }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing(); // Initalises when page appears
@@ -182,13 +187,13 @@
                 case 45:
                     return ("Fog", "🌫️");
                 case 48:
-                    return ("Depositing rime fog", "🧊");
+                    return ("Depositing rime fog", "🌫️");
                 case 51:
                     return ("Light drizzle", "🌦️");
                 case 53:
                     return ("Moderate drizzle", "🌧️");
                 case 55:
-                    return ("Dense drizzle", "⛈️");
+                    return ("Dense drizzle", "🌧️");
                 case 56:
                     return ("Light freezing drizzle", "🌨️");
                 case 57:
@@ -198,7 +203,7 @@
                 case 63:
                     return ("Moderate rain", "🌧️");
                 case 65:
-                    return ("Heavy rain", "⛈️");
+                    return ("Heavy rain", "🌨️");
                 case 66:
                     return ("Light freezing rain", "🌨️");
                 case 67:

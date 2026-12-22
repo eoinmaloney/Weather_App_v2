@@ -1,0 +1,38 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Weather_App_v2.ComparePage"
+             Title="ComparePage">
+    
+    <ContentPage.Resources>
+        <Color x:Key="PageBackground">#1E1B2E</Color>
+        <Color x:Key="CardBackground">#2B2740</Color>
+        <Color x:Key="MainText">#F4F1FF</Color>
+        <Color x:Key="Accent">#FF8A5B</Color>
+        <Color x:Key="SecondaryText">#B8B2D6</Color>
+        <Color x:Key="Highs">#FFC29E</Color>
+        <Color x:Key="Lows">#9CCBFF</Color>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout BackgroundColor="{StaticResource PageBackground}">
+        <Grid ColumnDefinitions="*,*">
+            <Grid x:Name="LeftSide"  Grid.Column="0" Margin="10" RowDefinitions="Auto, *">
+                <Picker x:Name="FirstCompare" Title="Inital City" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="Init_City_Changed" TextColor="{StaticResource MainText}"/>
+                <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource CardBackground}" Padding="12" Spacing="4">
+                    <Label Text="{Binding City.Name}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource MainText}"/>
+                    <Label Text="{Binding CurrentInfo.Temperature2m, StringFormat='{0}°'}" FontSize="32" TextColor="{StaticResource Accent}"/>
+                    <Label Text="{Binding CurrentInfo.WindSpeed10m, StringFormat='Wind {0}Kmph'}" TextColor="{StaticResource SecondaryText}"/>
+                    <Label Text="{Binding CurrentInfo.Precipitation, StringFormat='🌧️ {0}mm'}" TextColor="{StaticResource Lows}"/>
+                </VerticalStackLayout>
+            </Grid>
+            <Grid x:Name="RightSide" Grid.Column="1" Margin="10" RowDefinitions="Auto, *">
+                <Picker x:Name="SecondCompare" Title="Comparison City" ItemDisplayBinding="{Binding Name}" SelectedIndexChanged="Comp_City_Changed" TextColor="{StaticResource MainText}"/>
+                <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource CardBackground}" Padding="12" Spacing="4">
+                    <Label Text="{Binding City.Name}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource MainText}"/>
+                    <Label Text="{Binding CurrentInfo.Temperature2m, StringFormat='{0}°'}" FontSize="32" TextColor="{StaticResource Accent}"/>
+                    <Label Text="{Binding CurrentInfo.WindSpeed10m, StringFormat='🍃 {0}Kmph'}" TextColor="{StaticResource SecondaryText}"/>
+                    <Label Text="{Binding CurrentInfo.Precipitation, StringFormat='🌧️ {0}mm '}" TextColor="{StaticResource Lows}"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
