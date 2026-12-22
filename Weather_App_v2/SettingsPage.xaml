@@ -2,8 +2,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Weather_App_v2.SettingsPage"
              Title="SettingsPage">
-    <HorizontalStackLayout Spacing="12">
-        <Label Text="Use Fahrenheit" VerticalOptions="Center"/>
-        <Switch x:Name="FahrenheitSwitch" Toggled="Fahrenheit_Toggled"/>
-    </HorizontalStackLayout>
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <HorizontalStackLayout Spacing="12">
+            <Label Text="Use Fahrenheit" VerticalOptions="Center"/>
+            <Switch x:Name="FahrenheitSwitch" Toggled="Fahrenheit_Toggled"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Spacing="12">
+            <Label Text="Wind in mph" VerticalOptions="Center"/>
+            <Switch x:Name="MphSwitch" Toggled="Mph_Toggled"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Spacing="12">
+            <Label Text="Rain in inches" VerticalOptions="Center"/>
+            <Switch x:Name="InchSwitch" Toggled="Inches_Toggled"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
 </ContentPage>
