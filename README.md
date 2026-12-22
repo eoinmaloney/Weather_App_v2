@@ -43,3 +43,6 @@
 
 21/12/26
 - Created the compare page allowing users to select two cities and compare their weather
+
+22/12/26
+- Created settings page with three unit conversions. Celsius -> Fahrenheit, Kmph -> Mph & Millimeters -> Inches
