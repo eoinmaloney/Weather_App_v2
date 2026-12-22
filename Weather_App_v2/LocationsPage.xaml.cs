@@ -28,11 +28,11 @@ public partial class LocationsPage : ContentPage
         {
             favourites.Add(city.Name);
             await favouritesService.SaveAsync(favourites);
-            await DisplayAlert("Favourites", city.Name + " added to favourites", "OK");
+            await DisplayAlertAsync("Favourites", city.Name + " added to favourites", "OK");
         }
         else
         {
-            await DisplayAlert("Favourites", city.Name + " is already added to favourites", "OK");
+            await DisplayAlertAsync("Favourites", city.Name + " is already added to favourites", "OK");
         }
 
     }

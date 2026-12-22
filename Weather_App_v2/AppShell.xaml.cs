@@ -9,7 +9,7 @@
             Routing.RegisterRoute("locations", typeof(LocationsPage));
             Routing.RegisterRoute("compare", typeof(ComparePage));
             Routing.RegisterRoute("settings", typeof(SettingsPage));
-
+            Routing.RegisterRoute("activities", typeof(ActivityPlannerPage));
         }
 
        

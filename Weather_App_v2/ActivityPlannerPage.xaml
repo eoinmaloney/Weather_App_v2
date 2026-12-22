@@ -1,0 +1,25 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Weather_App_v2.ActivityPlannerPage"
+             Title="ActivityPlannerPage">
+    <Grid RowDefinitions="Auto,*" Padding="16" BackgroundColor="{StaticResource PageBackground}">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Entry x:Name="NameEntry" Placeholder="Activity name" TextColor="{StaticResource MainText}"/>
+            <DatePicker x:Name="ActivityDate" TextColor="{StaticResource MainText}"/>
+            <Picker x:Name="CityPicker" Title="City" ItemDisplayBinding="{Binding Name}" TextColor="{StaticResource MainText}"/>
+            <Button Text="Add activity" Clicked="Add_Clicked" BackgroundColor="{StaticResource Accent}"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="ActivityList" Margin="0,16,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="12" BackgroundColor="{StaticResource CardBackground}">
+                        <Label Text="{Binding Name}" FontSize="18" TextColor="{StaticResource MainText}"/>
+                        <Label Text="{Binding CityName}" TextColor="{StaticResource SecondaryText}"/>
+                        <Label Text="{Binding Date, StringFormat='{0:ddd d MMM}'}" TextColor="{StaticResource SecondaryText}"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

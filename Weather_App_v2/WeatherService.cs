@@ -41,5 +41,35 @@ namespace Weather_App_v2
                 return null;
             }
         }
+
+        public async Task<SaveData> GetCityWeatherAsync(City city)
+        {
+            SaveService saveService = new SaveService();
+            SaveData saved = await saveService.LoadAsync(city.Name);
+
+            // Saved less than 30 minutes ago, use it
+            if (saved != null && DateTime.Now - saved.ReceivedAt < TimeSpan.FromMinutes(30))
+            {
+                return saved;
+            }
+
+            WeatherResponse weather = await GetWeatherAsync(city);
+            if (weather == null)
+            {
+                return saved;   // No internet, use the old save (null if there isn't one)
+            }
+
+            SaveData saveData = new SaveData
+            {
+                City = city,
+                CurrentInfo = weather.Current,
+                CurrentUnits = weather.CurrentUnits,
+                DailyInfo = weather.Daily,
+                DailyUnits = weather.DailyUnits,
+                ReceivedAt = DateTime.Now
+            };
+            await saveService.SaveAsync(saveData);
+            return saveData;
+        }
     }
 }

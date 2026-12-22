@@ -38,10 +38,23 @@
             await Shell.Current.GoToAsync("settings");
         }
 
+        private async void Activities_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("activities");
+        }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing(); // Initalises when page appears
             await LoadFavouritesAsync();
+            await LoadWeatherAsync();
+            await LoadActivitiesAsync();
+        }
+
+        private async void Favourite_Clicked(object sender, EventArgs e)
+        {
+            string cityName = (sender as Button).Text;
+            Preferences.Set("SelectedCity", cityName);
             await LoadWeatherAsync();
         }
 
@@ -137,7 +150,7 @@
 
                 if (weather == null)
                 {
-                    await DisplayAlert("Error", "Unable to retrieve weather data.", "OK");
+                    await DisplayAlertAsync("Error", "Unable to retrieve weather data.", "OK");
                     return;
                 }
                 LabelUpdater(weather.Current.WeatherCode ?? -1); // -1 isnt a valid code, so it will return "Unknown" if the code is null
@@ -170,11 +183,44 @@
             }
         }
 
-        private async void Favourite_Clicked(object sender, EventArgs e)
+        private async Task LoadActivitiesAsync()
         {
-            string cityName = (sender as Button).Text;
-            Preferences.Set("SelectedCity", cityName);
-            await LoadWeatherAsync();
+            List<PlannedActivity> activities = await new ActivityService().LoadAsync();
+            ActivityPreview.Children.Clear();
+
+            foreach (PlannedActivity activity in activities)
+            {
+                if (activity.Date.Date < DateTime.Today) continue;   // Skip past days
+
+                string forecast = "No forecast available";
+                foreach (City city in new Cities().CitiesList)
+                {
+                    if (city.Name != activity.CityName) continue;
+
+                    SaveData data = await new WeatherService().GetCityWeatherAsync(city);
+                    if (data == null) continue;
+
+                    // Find the forecast day that matches the activity's date
+                    for (int i = 0; i < data.DailyInfo.Time.Count; i++)
+                    {
+                        if (data.DailyInfo.Time[i].Date == activity.Date.Date)
+                        {
+                            var (description, icon) = GetWeatherDescription(data.DailyInfo.WeatherCode[i] ?? -1);
+                            var rain = data.DailyInfo.PrecipitationProbability[i];
+                            forecast = $"{icon} {description}, {data.DailyInfo.Temperature2mMax[i]}°, rain {rain}%";
+                            if (rain >= 50)
+                            {
+                                forecast += " ⚠️ Rain likely!";
+                            }
+                        }
+                    }
+                }
+
+                Label label = new Label();
+                label.Text = $"{activity.Name}, {activity.CityName}, {activity.Date:ddd d MMM}\n{forecast}";
+                label.TextColor = (Color)Resources["MainText"];
+                ActivityPreview.Children.Add(label);
+            }
         }
 
         public (string description, string icon) GetWeatherDescription(int code) // In reference to the weather codes from the Open Metro API documentation
