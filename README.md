@@ -40,3 +40,6 @@
 - Created buttons that display on main page for favourites which display respective cities
 - Moved weather loading outside of OnAppearing() to descale it and make it easier to call
 - Updated credit to show website link
+
+21/12/26
+- Created the compare page allowing users to select two cities and compare their weather
